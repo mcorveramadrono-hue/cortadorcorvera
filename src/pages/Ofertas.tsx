@@ -46,7 +46,7 @@ const Ofertas = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {PROMOTIONS.map((promo) => {
               const product = products.find((p) => p.id === promo.productId);
-              if (!product) return null;
+              if (!product || product.available === false) return null;
 
               const minPrice = product.weightOptions.length > 0
                 ? Math.min(...product.weightOptions.map((o) => o.price))

@@ -398,6 +398,7 @@ export const products: Product[] = [
     knifeSupplementPrice: 50,
     category: "jamon",
     brand: "epicum",
+    available: false,
   },
   {
     id: "epicum-sobres-cebo-iberico",
@@ -433,6 +434,7 @@ export const products: Product[] = [
     knifeSupplementPrice: 50,
     category: "jamon",
     brand: "finura",
+    available: false,
   },
 
   // ====== ÁNGEL MARTÍN E HIJOS ======

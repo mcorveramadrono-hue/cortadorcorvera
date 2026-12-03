@@ -61,7 +61,7 @@ const Ofertas = () => {
 
         <Carousel opts={{ loop: true, align: "start" }} className="w-full">
           <CarouselContent>
-            {PROMOTIONS.map((promo) => (
+            {PROMOTIONS.filter((promo) => products.find((p) => p.id === promo.productId)?.available !== false).map((promo) => (
               <CarouselItem key={promo.productId} className="basis-full md:basis-1/3">
                 <PromoCard promo={promo} />
               </CarouselItem>

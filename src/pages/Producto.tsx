@@ -114,7 +114,7 @@ const Producto = () => {
           lowPrice: minPrice.toFixed(2),
           highPrice: maxPrice.toFixed(2),
           priceCurrency: "EUR",
-          availability: "https://schema.org/InStock",
+          availability: product.available === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
           seller: { "@type": "Organization", name: "Corvera Ibéricos" },
         },
       });
