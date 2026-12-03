@@ -104,8 +104,6 @@ export interface Product {
   minQuantity?: number;
   /** Cantidad máxima de unidades por pedido. */
   maxQuantity?: number;
-  /** Envío gratuito hasta este número de unidades. */
-  freeShippingMaxUnits?: number;
 }
 
 
@@ -404,7 +402,7 @@ export const products: Product[] = [
   {
     id: "sobres-jamon-cebo-iberico",
     name: "Sobres de Jamón de Cebo 50% Ibérico (cortado a cuchillo)",
-    description: "Sobres de jamón de cebo 50% ibérico cortados a cuchillo y envasados al vacío. Cada sobre contiene 90 g de lonchas finas listas para servir, perfectas para una tabla, un picoteo o disfrutar en cualquier momento. Pedido mínimo de 3 sobres, máximo 20 sobres. Envío incluido en todos los pedidos.",
+    description: "Sobres de jamón de cebo 50% ibérico cortados a cuchillo y envasados al vacío. Cada sobre contiene 90 g de lonchas finas listas para servir, perfectas para una tabla, un picoteo o disfrutar en cualquier momento. Pedido mínimo de 3 sobres, máximo 20 sobres.",
     pricePerKg: 88.33,
     images: [epicumSobresCebo502, epicumSobresCebo50, epicumSobresCebo503],
     weightOptions: [
@@ -419,7 +417,6 @@ export const products: Product[] = [
     unitWeightKg: 0.09,
     minQuantity: 3,
     maxQuantity: 20,
-    freeShippingMaxUnits: 20,
   },
 
 

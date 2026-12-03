@@ -333,7 +333,7 @@ const Producto = () => {
                   {product.unit === "sobre" && (
                     <div className="flex items-start gap-2 text-xs text-primary bg-primary/5 border border-primary/20 px-3 py-2">
                       <Truck size={14} className="flex-shrink-0 mt-0.5" />
-                      <span>Envío incluido en todos los pedidos de sobres.</span>
+                      <span>Envío a toda la península: 5 € por pedido.</span>
                     </div>
                   )}
                 </div>

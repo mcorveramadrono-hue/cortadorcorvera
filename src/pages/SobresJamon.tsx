@@ -27,7 +27,7 @@ const SobresJamon = () => {
     document.title = "Sobres de Jamón Ibérico Cortado a Cuchillo | Corvera";
     setMeta(
       "description",
-      "Sobres de jamón ibérico cortado a cuchillo y envasado al vacío. 90 g por sobre, listos para servir. Envío gratis a toda la península."
+      "Sobres de jamón ibérico cortado a cuchillo y envasado al vacío. 90 g por sobre, listos para servir. Envío a toda la península."
     );
     setMeta(
       "keywords",
@@ -36,7 +36,7 @@ const SobresJamon = () => {
     setMeta("og:title", "Sobres de Jamón Ibérico Cortado a Cuchillo | Corvera Ibéricos", "property");
     setMeta(
       "og:description",
-      "Sobres de jamón ibérico cortado a cuchillo y envasado al vacío. 90 g listos para servir. Envío gratis a toda la península.",
+      "Sobres de jamón ibérico cortado a cuchillo y envasado al vacío. 90 g listos para servir. Envío a toda la península.",
       "property"
     );
     setMeta("og:type", "product", "property");
@@ -45,7 +45,7 @@ const SobresJamon = () => {
     setMeta("twitter:title", "Sobres de Jamón Ibérico Cortado a Cuchillo");
     setMeta(
       "twitter:description",
-      "Sobres de jamón ibérico 90 g cortado a cuchillo y envasado al vacío. Envío gratis a toda la península."
+      "Sobres de jamón ibérico 90 g cortado a cuchillo y envasado al vacío. Envío a toda la península."
     );
 
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
@@ -110,7 +110,7 @@ const SobresJamon = () => {
             name: "¿Cuál es el pedido mínimo de sobres de jamón?",
             acceptedAnswer: {
               "@type": "Answer",
-              text: "El pedido mínimo es de 3 sobres y el máximo de 20 sobres por pedido. El envío es gratuito a toda la península.",
+              text: "El pedido mínimo es de 3 sobres y el máximo de 20 sobres por pedido. El envío a toda la península cuesta 5 € por pedido.",
             },
           },
           {
@@ -181,7 +181,7 @@ const SobresJamon = () => {
             <li><strong>Envasado al vacío</strong> inmediato tras el corte para conservar la textura, el sabor y la grasa infiltrada.</li>
             <li><strong>Jamón de cebo 50 % ibérico</strong>, con más de 28 meses de curación.</li>
             <li><strong>90 g por sobre</strong>, la ración ideal para 2 personas.</li>
-            <li><strong>Envío gratis</strong> a toda la península en pedidos de 3 a 20 sobres.</li>
+            <li><strong>Envío a toda la península</strong> por 5 € en pedidos de 3 a 20 sobres.</li>
           </ul>
 
           <h2 className="text-2xl font-serif font-semibold mt-10 mb-3">Cómo servir los sobres de jamón ibérico</h2>
@@ -204,7 +204,7 @@ const SobresJamon = () => {
             </div>
             <div>
               <h3 className="font-semibold">¿Cuál es el pedido mínimo?</h3>
-              <p className="text-muted-foreground">Mínimo 3 sobres, máximo 20. El envío es gratuito a toda la península.</p>
+              <p className="text-muted-foreground">Mínimo 3 sobres, máximo 20. El envío a toda la península cuesta 5 € por pedido.</p>
             </div>
             <div>
               <h3 className="font-semibold">¿Cuánto duran envasados al vacío?</h3>

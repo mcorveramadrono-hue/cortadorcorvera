@@ -139,19 +139,12 @@ serve(async (req) => {
 
     // Trusted shipping cost — never trust order.shipping_cost from the client.
     // Free shipping if total weight >= 20kg, order contains a product with a
-    // free-shipping promo (whole-piece jamones listed below), or contains a
-    // unit-based product (sobres) that always ships free.
+    // free-shipping promo (whole-piece jamones listed below). Sobres pay shipping.
     const FREE_SHIPPING_PRODUCT_NAMES = new Set<string>([
       "Jamón Ibérico Cebo de Campo 50%",
       "Jamón César Nieto Reserva Familiar <7kg",
       "Jamón de Cebo Ibérico Epicum 50%",
       "Jamón de Cebo Ibérico Finura 50%",
-    ]);
-    // Products sold by unit (sobres) always include shipping.
-    const UNIT_FREE_SHIPPING_PRODUCT_NAMES = new Set<string>([
-      "Sobres de Jamón de Cebo 50% Ibérico (cortado a cuchillo)",
-      // Nombre anterior: carritos guardados antes del cambio
-      "Sobres de Jamón Cebo 50% Ibérico Epicum (cortado a cuchillo)",
     ]);
     const computedWeight = orderItems.reduce(
       (sum, it) => sum + (Number(it.weight) || 0) * (Number(it.quantity) || 1),
@@ -165,8 +158,7 @@ serve(async (req) => {
       return sum + (p + k) * q;
     }, 0);
     const hasFreeShippingProduct = orderItems.some((it) =>
-      FREE_SHIPPING_PRODUCT_NAMES.has(String(it.product_name || "")) ||
-      UNIT_FREE_SHIPPING_PRODUCT_NAMES.has(String(it.product_name || ""))
+      FREE_SHIPPING_PRODUCT_NAMES.has(String(it.product_name || ""))
     );
 
     // Server-side coupon validation. Never trust the client for discount/free-shipping.

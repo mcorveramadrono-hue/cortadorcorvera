@@ -1,3 +1,4 @@
+import { baseShippingCost as computeBaseShipping } from "@/lib/shipping";
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import type { Product } from "@/data/products";
 import { getPromotion } from "@/data/promotions";
@@ -210,15 +211,13 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
   const totalWeight = items.reduce((sum, i) => sum + i.selectedWeight * i.quantity, 0);
 
-  // Envío gratis si hay producto con promo de envío gratis, peso >= 20, cupón free-shipping,
-  // o si hay un producto por unidades (sobres) — el envío siempre está incluido.
-  const hasPromoFreeShipping =
-    items.some((i) => getPromotion(i.product.id)?.type === "free-shipping") ||
-    items.some((i) => i.product.unit === "sobre");
+  // Envío gratis si hay producto con promo de envío gratis, peso >= 20 o cupón free-shipping.
+  // Los sobres pagan envío como el resto.
+  const hasPromoFreeShipping = items.some((i) => getPromotion(i.product.id)?.type === "free-shipping");
   const hasPromoFreeKnife = items.some((i) => getPromotion(i.product.id)?.type === "free-knife");
 
 
-  const baseShippingCost = totalWeight >= 20 || hasPromoFreeShipping ? 0 : 5;
+  const baseShippingCost = computeBaseShipping(totalWeight, hasPromoFreeShipping);
   const couponFreeShipping = appliedCoupon?.type === "free-shipping";
   const shippingCost = couponFreeShipping ? 0 : baseShippingCost;
 

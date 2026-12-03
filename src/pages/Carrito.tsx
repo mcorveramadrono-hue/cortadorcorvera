@@ -149,7 +149,7 @@ const Carrito = () => {
                         </label>
                       )}
                       {isUnit && (
-                        <p className="mt-3 text-[11px] text-primary">Ya cortado a cuchillo · envío incluido</p>
+                        <p className="mt-3 text-[11px] text-primary">Ya cortado a cuchillo</p>
                       )}
                     </div>
                     <div className="flex flex-col items-end justify-between">
