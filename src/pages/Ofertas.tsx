@@ -67,7 +67,9 @@ const Ofertas = () => {
                     <p className="text-sm text-muted-foreground flex-1">{promo.description}</p>
                     {minPrice !== null && (
                       <p className="text-sm font-semibold text-foreground">
-                        Desde {minPrice.toFixed(2).replace('.', ',')} €
+                        {product.unit === "sobre"
+                          ? `${minPrice.toFixed(2).replace('.', ',')} € / sobre`
+                          : `Desde ${minPrice.toFixed(2).replace('.', ',')} €`}
                       </p>
                     )}
                     <span className="pt-1 inline-flex items-center gap-2 text-xs tracking-widest uppercase text-primary font-medium">

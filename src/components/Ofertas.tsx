@@ -32,7 +32,9 @@ const PromoCard = ({ promo }: { promo: Promotion }) => {
         <p className="text-xs md:text-sm text-muted-foreground flex-1 line-clamp-3">{promo.description}</p>
         {minPrice !== null && (
           <p className="text-sm font-semibold text-foreground">
-            Desde {minPrice.toFixed(2).replace('.', ',')} €
+            {product.unit === "sobre"
+              ? `${minPrice.toFixed(2).replace('.', ',')} € / sobre`
+              : `Desde ${minPrice.toFixed(2).replace('.', ',')} €`}
           </p>
         )}
         <div className="pt-2 inline-flex items-center gap-2 text-[10px] md:text-xs tracking-widest uppercase text-primary font-medium">

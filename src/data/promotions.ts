@@ -1,7 +1,7 @@
 // Sistema central de promociones de productos.
 // Cualquier sitio que muestre un producto puede leer aquí su promoción activa.
 
-export type PromotionType = "free-shipping" | "free-knife" | "coupon-10";
+export type PromotionType = "free-shipping" | "free-knife" | "coupon-10" | "destacado";
 
 export interface Promotion {
   productId: string;
@@ -14,6 +14,16 @@ export interface Promotion {
 }
 
 export const PROMOTIONS: Promotion[] = [
+  {
+    // Destacado: aparece en ofertas pero no cambia precio ni envío.
+    productId: "sobres-jamon-cebo-iberico",
+    type: "destacado",
+    badge: "CORTADO A CUCHILLO",
+    title: "Sobres de Jamón de Cebo 50% Ibérico cortado a cuchillo",
+    description:
+      "Sobres de 90 g cortados a cuchillo y envasados al vacío, listos para servir. Desde 3 sobres por pedido.",
+    featured: true,
+  },
   {
     productId: "am-jamon-cebo-campo-50",
     type: "free-shipping",
