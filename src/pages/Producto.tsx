@@ -126,6 +126,10 @@ const Producto = () => {
     }
   }, [product, brandInfo]);
 
+  // Enlace antiguo de los sobres (antes bajo la marca Epicum)
+  if (productId === "epicum-sobres-cebo-iberico") {
+    return <Navigate to="/tienda/corvera/sobres-jamon-cebo-iberico" replace />;
+  }
   if (!product || !brandInfo) return <Navigate to="/tienda" replace />;
 
   const promo = getPromotion(product.id);

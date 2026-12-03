@@ -72,7 +72,7 @@ import amPaletaBellotaDo75Alt from "@/assets/products/angelmartin/paleta-bellota
 import amPaletaCeboCampo50 from "@/assets/products/angelmartin/paleta-cebo-campo-50.jpg";
 import amPaletaCeboCampo50Alt from "@/assets/products/angelmartin/paleta-cebo-campo-50-alt.jpg";
 
-export type Brand = "cesar-nieto" | "la-joya" | "epicum" | "finura" | "angel-martin" | "castro-fuerte";
+export type Brand = "cesar-nieto" | "la-joya" | "epicum" | "finura" | "angel-martin" | "castro-fuerte" | "corvera";
 
 export interface WeightOption {
   weight: number;
@@ -116,6 +116,7 @@ export const BRANDS: { id: Brand; name: string; tagline: string }[] = [
   { id: "epicum", name: "Epicum", tagline: "Cebo ibérico, +28 meses de curación" },
   { id: "finura", name: "Finura de Ibérico", tagline: "Cebo ibérico de ganadería propia" },
   { id: "castro-fuerte", name: "Castro Fuerte", tagline: "Ibéricos de dehesa extremeña" },
+  { id: "corvera", name: "Corvera Ibéricos", tagline: "Sobres cortados a cuchillo y envasados al vacío" },
 ];
 
 function generateWeightOptions(minKg: number, maxKg: number, stepKg: number, pricePerKg: number): WeightOption[] {
@@ -401,9 +402,9 @@ export const products: Product[] = [
     available: false,
   },
   {
-    id: "epicum-sobres-cebo-iberico",
-    name: "Sobres de Jamón Cebo 50% Ibérico Epicum (cortado a cuchillo)",
-    description: "Sobres de jamón de cebo 50% ibérico Epicum cortados a cuchillo y envasados al vacío. Cada sobre contiene 90 g de lonchas finas listas para servir, perfectas para una tabla, un picoteo o disfrutar en cualquier momento. Pedido mínimo de 3 sobres, máximo 20 sobres. Envío incluido en todos los pedidos.",
+    id: "sobres-jamon-cebo-iberico",
+    name: "Sobres de Jamón de Cebo 50% Ibérico (cortado a cuchillo)",
+    description: "Sobres de jamón de cebo 50% ibérico cortados a cuchillo y envasados al vacío. Cada sobre contiene 90 g de lonchas finas listas para servir, perfectas para una tabla, un picoteo o disfrutar en cualquier momento. Pedido mínimo de 3 sobres, máximo 20 sobres. Envío incluido en todos los pedidos.",
     pricePerKg: 88.33,
     images: [epicumSobresCebo502, epicumSobresCebo50, epicumSobresCebo503],
     weightOptions: [
@@ -412,7 +413,7 @@ export const products: Product[] = [
     curing: "Más de 28 meses",
     knifeSupplementPrice: 0,
     category: "jamon",
-    brand: "epicum",
+    brand: "corvera",
     unit: "sobre",
     unitLabel: "sobre",
     unitWeightKg: 0.09,

@@ -19,7 +19,7 @@ const setMeta = (name: string, content: string, attr: "name" | "property" = "nam
 const PAGE_URL = "https://corveraibericos.com/sobres-de-jamon-iberico";
 
 const SobresJamon = () => {
-  const sobre = products.find((p) => p.id === "epicum-sobres-cebo-iberico");
+  const sobre = products.find((p) => p.id === "sobres-jamon-cebo-iberico");
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -31,7 +31,7 @@ const SobresJamon = () => {
     );
     setMeta(
       "keywords",
-      "sobres de jamón, sobres de jamón ibérico, sobres jamón cortado a cuchillo, sobres jamón cebo ibérico, sobres jamón 50% ibérico, sobres jamón envasado al vacío, comprar sobres de jamón online, sobres jamón 90g, sobres jamón Epicum, lonchas jamón ibérico, jamón loncheado a cuchillo, sobres jamón ibérico online, sobres jamón para regalo, sobres jamón picoteo, sobres jamón eventos, jamón en sobres, sobre 100g jamón, jamón loncheado envasado, comprar jamón loncheado, jamón loncheado online, Corvera Ibéricos"
+      "sobres de jamón, sobres de jamón ibérico, sobres jamón cortado a cuchillo, sobres jamón cebo ibérico, sobres jamón 50% ibérico, sobres jamón envasado al vacío, comprar sobres de jamón online, sobres jamón 90g, lonchas jamón ibérico, jamón loncheado a cuchillo, sobres jamón ibérico online, sobres jamón para regalo, sobres jamón picoteo, sobres jamón eventos, jamón en sobres, sobre 100g jamón, jamón loncheado envasado, comprar jamón loncheado, jamón loncheado online, Corvera Ibéricos"
     );
     setMeta("og:title", "Sobres de Jamón Ibérico Cortado a Cuchillo | Corvera Ibéricos", "property");
     setMeta(
@@ -64,7 +64,7 @@ const SobresJamon = () => {
         description:
           "Sobres de jamón de cebo 50% ibérico cortados a cuchillo y envasados al vacío. 90 g por sobre, listos para servir.",
         image: ["https://corveraibericos.com/favicon-512.png"],
-        brand: { "@type": "Brand", name: "Epicum" },
+        brand: { "@type": "Brand", name: "Corvera Ibéricos" },
         category: "Jamón ibérico loncheado",
         offers: {
           "@type": "Offer",
@@ -170,7 +170,7 @@ const SobresJamon = () => {
               <p className="text-muted-foreground mb-4">{sobre.description}</p>
               <p className="text-3xl font-semibold text-primary mb-4">7,95 € / sobre</p>
               <Button asChild size="lg">
-                <Link to={`/tienda/epicum/${sobre.id}`}>Comprar sobres de jamón</Link>
+                <Link to={`/tienda/${sobre.brand}/${sobre.id}`}>Comprar sobres de jamón</Link>
               </Button>
             </div>
           )}
@@ -179,7 +179,7 @@ const SobresJamon = () => {
           <ul className="list-disc pl-6 space-y-2 text-foreground/90">
             <li><strong>Corte a cuchillo profesional</strong>: lonchas finas, regulares y con el grosor que potencia el aroma del jamón ibérico.</li>
             <li><strong>Envasado al vacío</strong> inmediato tras el corte para conservar la textura, el sabor y la grasa infiltrada.</li>
-            <li><strong>Jamón de cebo 50 % ibérico Epicum</strong>, con más de 28 meses de curación.</li>
+            <li><strong>Jamón de cebo 50 % ibérico</strong>, con más de 28 meses de curación.</li>
             <li><strong>90 g por sobre</strong>, la ración ideal para 2 personas.</li>
             <li><strong>Envío gratis</strong> a toda la península en pedidos de 3 a 20 sobres.</li>
           </ul>

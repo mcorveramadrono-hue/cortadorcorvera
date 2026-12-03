@@ -149,6 +149,8 @@ serve(async (req) => {
     ]);
     // Products sold by unit (sobres) always include shipping.
     const UNIT_FREE_SHIPPING_PRODUCT_NAMES = new Set<string>([
+      "Sobres de Jamón de Cebo 50% Ibérico (cortado a cuchillo)",
+      // Nombre anterior: carritos guardados antes del cambio
       "Sobres de Jamón Cebo 50% Ibérico Epicum (cortado a cuchillo)",
     ]);
     const computedWeight = orderItems.reduce(
