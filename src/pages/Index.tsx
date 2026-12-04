@@ -16,7 +16,7 @@ const Index = () => {
   const location = useLocation();
   usePageSeo({
     title: "Corvera Ibéricos | Jamón Ibérico Online",
-    description: "Compra jamón ibérico online de César Nieto, La Joya, Epicum y otras marcas. Cortador de jamón para eventos en Madrid, Toledo y alrededores. Envío peninsular.",
+    description: "Compra jamón ibérico online de César Nieto y Ángel Martín e Hijos, y sobres de cebo ibérico cortados a cuchillo. Cortador de jamón en Madrid y Toledo.",
     path: "/",
     jsonLd: {
       "@context": "https://schema.org",

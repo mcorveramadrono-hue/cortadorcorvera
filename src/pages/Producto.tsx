@@ -3,6 +3,7 @@ import { ArrowLeft, ShoppingCart, Tag, Plus, Minus, Truck } from "lucide-react";
 
 import { useNavigate, useParams, Navigate, useSearchParams } from "react-router-dom";
 import { products, BRANDS } from "@/data/products";
+import AlternativasDisponibles from "@/components/AlternativasDisponibles";
 import { getPromotion } from "@/data/promotions";
 import { useCart } from "@/contexts/CartContext";
 import Header from "@/components/Header";
@@ -380,6 +381,7 @@ const Producto = () => {
 
             </div>
           </div>
+          {product.available === false && <AlternativasDisponibles className="mt-12" />}
         </div>
       </main>
       <Footer />

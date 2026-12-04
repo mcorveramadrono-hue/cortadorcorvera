@@ -22,7 +22,7 @@ const Hero = () => {
           Corvera Ibéricos — Tienda de Jamón Ibérico y Cortador Profesional a Cuchillo en Madrid, envíos a toda España
         </h1>
         <p className="sr-only">
-          Comprar jamón ibérico online de las marcas César Nieto, La Joya, Epicum, Finura y Castro Fuerte, paleta ibérica D.O.P. Guijuelo y Extremadura, y servicio de cortador de jamón a cuchillo para bodas y eventos. Corvera Ibéricos.
+          Comprar jamón ibérico online de las marcas César Nieto, Ángel Martín e Hijos, La Joya y Castro Fuerte, sobres de jamón de cebo ibérico cortados a cuchillo, paleta ibérica D.O.P. Guijuelo y Extremadura, y servicio de cortador de jamón a cuchillo para bodas y eventos. Corvera Ibéricos.
         </p>
 
         {/* Placa crema con la marca */}

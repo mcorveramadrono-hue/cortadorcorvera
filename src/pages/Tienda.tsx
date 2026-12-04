@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Search, X, SlidersHorizontal, ChevronDown } from "lucide-react";
 import { useNavigate, Link } from "react-router-dom";
-import { BRANDS, products } from "@/data/products";
+import { BRANDS, LOW_PRIORITY_BRANDS, products } from "@/data/products";
 import type { Product } from "@/data/products";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -47,19 +47,28 @@ const PRICE_MAX = Math.ceil(Math.max(...ALL_PRICES));
 
 // Default ordering: unit-based products first, then reserva familiar / fuera de norma,
 // then cheapest cebo, then rest grouped by brand
-function defaultSort(list: Product[]): Product[] {
+function defaultSort(all: Product[]): Product[] {
+  // Marcas de poco peso y productos sin stock, siempre al final
+  const isLast = (p: Product) => LOW_PRIORITY_BRANDS.includes(p.brand) || p.available === false;
+  const list = all.filter((p) => !isLast(p));
+  const lowIdx = (p: Product) => (LOW_PRIORITY_BRANDS.includes(p.brand) ? 1 : 0);
+  const last = all.filter(isLast).sort((a, b) => lowIdx(a) - lowIdx(b));
   const unitProducts = list.filter((p) => p.unit === "sobre");
   const fueraNorma = list.filter((p) => getQuality(p) === "fuera-norma" && p.unit !== "sobre");
   const cebos = list
     .filter((p) => (getQuality(p) === "cebo" || getQuality(p) === "cebo-campo") && p.unit !== "sobre")
-    .sort((a, b) => getMinPricePerKg(a) - getMinPricePerKg(b));
+    .sort(
+      (a, b) =>
+        BRANDS.findIndex((x) => x.id === a.brand) - BRANDS.findIndex((x) => x.id === b.brand) ||
+        getMinPricePerKg(a) - getMinPricePerKg(b),
+    );
   const rest = list.filter((p) => {
     const q = getQuality(p);
     return q !== "fuera-norma" && q !== "cebo" && q !== "cebo-campo" && p.unit !== "sobre";
   });
   const brandOrder = BRANDS.map((b) => b.id);
   rest.sort((a, b) => brandOrder.indexOf(a.brand) - brandOrder.indexOf(b.brand));
-  return [...unitProducts, ...fueraNorma, ...cebos, ...rest];
+  return [...unitProducts, ...fueraNorma, ...cebos, ...rest, ...last];
 }
 
 const Tienda = () => {
@@ -92,7 +101,7 @@ const Tienda = () => {
 
   usePageSeo({
     title: "Comprar Jamón Ibérico Online | Tienda de Jamón y Paleta",
-    description: "Comprar jamón ibérico y paleta ibérica online: César Nieto, La Joya, Ángel Martín, Epicum, Finura y Castro Fuerte. Bellota 100%, 75%, 50%, cebo y D.O.P. Envío a toda España.",
+    description: "Comprar jamón ibérico y paleta ibérica online: César Nieto, Ángel Martín e Hijos y sobres de cebo ibérico cortados a cuchillo. Bellota 100%, 75%, 50%, cebo y D.O.P. Envío peninsular.",
     path: "/tienda",
     jsonLd: [
       {

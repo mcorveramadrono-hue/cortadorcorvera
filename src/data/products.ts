@@ -107,15 +107,22 @@ export interface Product {
 }
 
 
+// El orden manda: las marcas prioritarias van primero en la portada, la tienda y los filtros.
 export const BRANDS: { id: Brand; name: string; tagline: string }[] = [
   { id: "cesar-nieto", name: "César Nieto", tagline: "Tradición ibérica de Guijuelo" },
-  { id: "la-joya", name: "La Joya", tagline: "Jamón ibérico desde Jabugo" },
   { id: "angel-martin", name: "Ángel Martín e Hijos", tagline: "Elaboración artesanal desde 1923" },
+  { id: "corvera", name: "Corvera Ibéricos", tagline: "Sobres cortados a cuchillo y envasados al vacío" },
+  { id: "la-joya", name: "La Joya", tagline: "Jamón ibérico desde Jabugo" },
+  { id: "castro-fuerte", name: "Castro Fuerte", tagline: "Ibéricos de dehesa extremeña" },
   { id: "epicum", name: "Epicum", tagline: "Cebo ibérico, +28 meses de curación" },
   { id: "finura", name: "Finura de Ibérico", tagline: "Cebo ibérico de ganadería propia" },
-  { id: "castro-fuerte", name: "Castro Fuerte", tagline: "Ibéricos de dehesa extremeña" },
-  { id: "corvera", name: "Corvera Ibéricos", tagline: "Sobres cortados a cuchillo y envasados al vacío" },
 ];
+
+/** Marcas con poco peso comercial: no salen en la portada y van al final de la tienda. */
+export const LOW_PRIORITY_BRANDS: Brand[] = ["epicum", "finura"];
+
+/** Productos que se recomiendan en fichas y marcas sin stock. */
+export const FEATURED_PRODUCT_IDS = ["sobres-jamon-cebo-iberico", "jamon-cebo-50", "am-jamon-cebo-campo-50"];
 
 function generateWeightOptions(minKg: number, maxKg: number, stepKg: number, pricePerKg: number): WeightOption[] {
   const options: WeightOption[] = [];

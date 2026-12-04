@@ -6,6 +6,7 @@ import type { Product, Brand } from "@/data/products";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PromoBadge from "@/components/PromoBadge";
+import AlternativasDisponibles from "@/components/AlternativasDisponibles";
 
 const TiendaMarca = () => {
   const navigate = useNavigate();
@@ -117,7 +118,7 @@ const TiendaMarca = () => {
                 lowPrice: minPrice.toFixed(2),
                 highPrice: maxPrice.toFixed(2),
                 priceCurrency: "EUR",
-                availability: "https://schema.org/InStock",
+                availability: p.available === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
                 seller: { "@type": "Organization", name: "Corvera Ibéricos" },
               },
             },
@@ -223,6 +224,8 @@ const TiendaMarca = () => {
               </div>
             </div>
           )}
+
+          {brandProducts.every((p) => p.available === false) && <AlternativasDisponibles className="mb-12" />}
 
           <div className="text-center p-6 border border-border bg-corvera-cream/30 space-y-2">
             <p className="text-sm text-muted-foreground">
