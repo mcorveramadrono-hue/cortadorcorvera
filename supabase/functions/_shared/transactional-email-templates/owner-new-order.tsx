@@ -118,7 +118,7 @@ const OwnerNewOrderEmail = ({
             const lineTotal = lineBase + lineKnife
             return (
               <Text key={i} style={itemLine}>
-                • {item.name} ({item.weight.toFixed(1)} kg) x{item.quantity}
+                • {item.name} ({item.weight < 1 ? `${Math.round(item.weight * 1000)} g` : `${item.weight.toFixed(1)} kg`}) x{item.quantity}
                 {item.withKnife
                   ? ` + corte a cuchillo (${formatEuro(item.knifePrice)} x ${item.quantity})`
                   : ''}
@@ -132,7 +132,7 @@ const OwnerNewOrderEmail = ({
           <Text style={text}><strong>Subtotal:</strong> {formatEuro(subtotal)}</Text>
           <Text style={text}><strong>Envío:</strong> {shippingCost === 0 ? 'Gratis' : formatEuro(shippingCost)}</Text>
           <Text style={totalLine}><strong>Total:</strong> {formatEuro(total)}</Text>
-          <Text style={text}><strong>Peso total:</strong> {totalWeight.toFixed(1)} kg</Text>
+          <Text style={text}><strong>Peso total:</strong> {totalWeight < 1 ? `${Math.round(totalWeight * 1000)} g` : `${totalWeight.toFixed(1)} kg`}</Text>
 
           {!!notes && (
             <>

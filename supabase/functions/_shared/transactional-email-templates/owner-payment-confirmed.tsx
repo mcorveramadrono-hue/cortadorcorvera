@@ -83,7 +83,7 @@ const OwnerPaymentConfirmedEmail = ({
             const lineTotal = lineBase + lineKnife
             return (
               <Text key={i} style={itemLine}>
-                • {item.name} ({item.weight.toFixed(1)} kg) x{item.quantity}
+                • {item.name} ({item.weight < 1 ? `${Math.round(item.weight * 1000)} g` : `${item.weight.toFixed(1)} kg`}) x{item.quantity}
                 {item.withKnife
                   ? ` + corte a cuchillo (${formatEuro(item.knifePrice)} x ${item.quantity})`
                   : ''}
