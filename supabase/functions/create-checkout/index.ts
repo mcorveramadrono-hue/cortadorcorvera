@@ -113,7 +113,8 @@ serve(async (req) => {
         price_data: {
           currency: "eur",
           product_data: {
-            name: `${productName} (${weight.toFixed(1)} kg)`,
+            // Sobres weigh 90 g: "0.1 kg" would misstate what the customer gets.
+            name: `${productName} (${weight < 1 ? `${Math.round(weight * 1000)} g` : `${weight.toFixed(1)} kg`})`,
           },
           unit_amount: Math.round(trustedPrice * 100),
         },

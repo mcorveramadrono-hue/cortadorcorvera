@@ -23,6 +23,19 @@ const Producto = () => {
   const [withKnife, setWithKnife] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState<{ name: string; weight: number; quantity: number; isUnit: boolean; unitLabel?: string } | null>(null);
+  // En móvil el botón de compra queda varias pantallas más abajo: mientras no
+  // se ve, mostramos una barra fija con el precio y el botón.
+  const [buyButton, setBuyButton] = useState<HTMLButtonElement | null>(null);
+  const [buyButtonBelow, setBuyButtonBelow] = useState(false);
+
+  useEffect(() => {
+    if (!buyButton || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      setBuyButtonBelow(!entry.isIntersecting && entry.boundingClientRect.top > 0);
+    });
+    observer.observe(buyButton);
+    return () => observer.disconnect();
+  }, [buyButton]);
 
   // Reset state when product changes
   useEffect(() => {
@@ -366,6 +379,7 @@ const Producto = () => {
                   <span className="font-serif text-3xl font-bold text-primary">{totalPrice.toFixed(2).replace('.', ',')} €</span>
                 </div>
                 <button
+                  ref={setBuyButton}
                   onClick={handleAdd}
                   disabled={product.available === false}
                   className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 bg-primary text-primary-foreground text-sm tracking-widest uppercase hover:bg-primary/90 transition-colors disabled:bg-muted disabled:text-muted-foreground disabled:cursor-not-allowed disabled:hover:bg-muted"
@@ -385,6 +399,27 @@ const Producto = () => {
         </div>
       </main>
       <Footer />
+
+      {product.available !== false && buyButtonBelow && !added && (
+        <div
+          data-testid="barra-compra-movil"
+          className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-border bg-background/95 backdrop-blur px-4 py-3 flex items-center gap-3 shadow-[0_-4px_12px_rgba(0,0,0,0.08)]"
+        >
+          <div className="min-w-0">
+            <p className="font-serif text-xl font-bold text-primary leading-none">{totalPrice.toFixed(2).replace('.', ',')} €</p>
+            <p className="text-[11px] text-muted-foreground mt-1 truncate">
+              {isUnitProduct ? `${quantity} sobres · ${option.price.toFixed(2).replace('.', ',')} € / sobre` : `${option.weight.toFixed(1).replace('.', ',')} kg · IVA incluido`}
+            </p>
+          </div>
+          <button
+            onClick={handleAdd}
+            className="ml-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-primary text-primary-foreground text-xs tracking-widest uppercase hover:bg-primary/90 transition-colors flex-shrink-0"
+          >
+            <ShoppingCart size={16} />
+            Añadir
+          </button>
+        </div>
+      )}
 
       <Dialog open={!!added} onOpenChange={(open) => !open && setAdded(null)}>
         <DialogContent className="max-w-md bg-corvera-cream">
