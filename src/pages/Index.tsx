@@ -15,7 +15,7 @@ import { usePageSeo } from "@/lib/seo";
 const Index = () => {
   const location = useLocation();
   usePageSeo({
-    title: "Corvera Ibéricos | Jamón Ibérico Online",
+    title: "Jamón César Nieto y Ángel Martín e Hijos | Corvera Ibéricos",
     description: "Compra jamón ibérico online de César Nieto y Ángel Martín e Hijos, y sobres de cebo ibérico cortados a cuchillo. Cortador de jamón en Madrid y Toledo.",
     path: "/",
     jsonLd: {

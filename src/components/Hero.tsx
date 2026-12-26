@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import selloCorteOriginal from "@/assets/sello-corte-original.png";
 import corveraLogo from "@/assets/corvera-logo.webp";
 import fondoJamon from "@/assets/hero-textura-jamon.jpg";
@@ -19,7 +20,7 @@ const Hero = () => {
 
       <div className="relative z-10 w-full max-w-3xl mx-auto px-6 py-20 flex flex-col items-center text-center">
         <h1 className="sr-only">
-          Corvera Ibéricos — Tienda de Jamón Ibérico y Cortador Profesional a Cuchillo en Madrid, envíos a toda España
+          Jamón César Nieto y Ángel Martín e Hijos — Corvera Ibéricos
         </h1>
         <p className="sr-only">
           Comprar jamón ibérico online de las marcas César Nieto, Ángel Martín e Hijos, La Joya y Castro Fuerte, sobres de jamón de cebo ibérico cortados a cuchillo, paleta ibérica D.O.P. Guijuelo y Extremadura, y servicio de cortador de jamón a cuchillo para bodas y eventos. Corvera Ibéricos.
@@ -53,6 +54,11 @@ const Hero = () => {
         </div>
 
         
+
+        <p className="mt-6 text-corvera-cream text-sm md:text-base leading-relaxed max-w-xl">
+          Compra jamones y paletas de <Link to="/tienda/cesar-nieto" className="underline underline-offset-4">César Nieto</Link> y <Link to="/tienda/angel-martin" className="underline underline-offset-4">Ángel Martín e Hijos</Link>.
+          {" "}Bellota, cebo de campo y cebo, con envío a toda la península.
+        </p>
 
         {/* CTA buttons */}
         <div className="flex flex-col sm:flex-row gap-4 mt-8">

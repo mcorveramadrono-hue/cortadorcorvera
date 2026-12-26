@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, ShoppingCart } from "lucide-react";
 import { BRANDS, LOW_PRIORITY_BRANDS } from "@/data/products";
 import cesarNietoImg from "@/assets/products/jamon-cebo-50.jpg";
@@ -35,7 +35,7 @@ const Products = () => {
           <p className="text-sm tracking-[0.3em] uppercase text-primary font-medium">Catálogo</p>
           <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground">Nuestras Marcas</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Trabajamos con varias casas de referencia del ibérico español. Selecciona una marca para descubrir todos sus jamones y paletas.
+            Compra jamones y paletas de César Nieto y Ángel Martín e Hijos, o elige nuestros sobres de cebo ibérico cortados a cuchillo. Descubre las opciones de bellota, cebo de campo y cebo en el catálogo de cada marca.
           </p>
         </div>
 
@@ -43,9 +43,9 @@ const Products = () => {
           {BRANDS.filter((brand) => brandImages[brand.id] && !LOW_PRIORITY_BRANDS.includes(brand.id)).map((brand) => {
             const card = brandCards[brand.id];
             return (
-            <button
+            <Link
               key={brand.id}
-            onClick={() => navigate(card?.to ?? `/tienda/${brand.id}?from=home`)}
+              to={card?.to ?? `/tienda/${brand.id}?from=home`}
               className="group relative bg-card border border-border hover:border-primary transition-all duration-300 overflow-hidden text-left"
             >
               <div className="aspect-square md:aspect-[4/3] bg-transparent overflow-hidden flex items-center justify-center p-2 md:p-5 mix-blend-multiply">
@@ -64,7 +64,7 @@ const Products = () => {
                   <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                 </div>
               </div>
-            </button>
+            </Link>
             );
           })}
         </div>

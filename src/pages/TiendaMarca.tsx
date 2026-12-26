@@ -22,9 +22,14 @@ const TiendaMarca = () => {
 
     const brandProducts = products.filter((p) => p.brand === (brand as Brand));
     const productNames = brandProducts.map((p) => p.name).join(", ");
+    const prioritySeo = brand === "cesar-nieto"
+      ? { title: "César Nieto: jamones y paletas | Corvera Ibéricos", description: "Compra jamones y paletas César Nieto de Guijuelo: bellota, cebo de campo, cebo y reserva familiar. Elige peso y corte a cuchillo. Envío peninsular." }
+      : brand === "angel-martin"
+        ? { title: "Ángel Martín e Hijos: jamones y paletas | Corvera Ibéricos", description: "Compra jamones y paletas Ángel Martín e Hijos: bellota, cebo de campo y cebo. Elige peso y corte a cuchillo en Corvera Ibéricos. Envío peninsular." }
+        : null;
 
-    const title = `Comprar Jamón ${brandInfo.name} Online | ${brandInfo.name} Ibérico de Bellota`.slice(0, 70);
-    const description = `Comprar jamón ${brandInfo.name} y paletas ibéricas ${brandInfo.name} online. ${brandInfo.tagline}. ${productNames.slice(0, 100)}. Envío a toda España y corte a cuchillo profesional.`.slice(0, 300);
+    const title = prioritySeo?.title ?? `Comprar Jamón ${brandInfo.name} Online | ${brandInfo.name} Ibérico de Bellota`.slice(0, 70);
+    const description = prioritySeo?.description ?? `Comprar jamón ${brandInfo.name} y paletas ibéricas ${brandInfo.name} online. ${brandInfo.tagline}. ${productNames.slice(0, 100)}. Envío a toda España y corte a cuchillo profesional.`.slice(0, 300);
 
     document.title = title;
 
@@ -80,7 +85,7 @@ const TiendaMarca = () => {
       name: brandInfo.name,
       description: `${brandInfo.tagline}. Jamones y paletas ibéricas ${brandInfo.name} a la venta en Corvera Ibéricos.`,
       url: canonicalHref,
-      logo: "https://corveraibericos.com/favicon-192.png",
+
     });
     script.textContent = JSON.stringify({
       "@context": "https://schema.org",
@@ -110,6 +115,7 @@ const TiendaMarca = () => {
               "@type": "Product",
               name: p.name,
               description: p.description,
+              image: p.images.map((image) => new URL(image, "https://corveraibericos.com").href),
               brand: { "@type": "Brand", name: brandInfo.name },
               category: p.category === "jamon" ? "Jamón Ibérico" : "Paleta Ibérica",
               url: `https://corveraibericos.com/tienda/${p.brand}/${p.id}`,
@@ -118,6 +124,7 @@ const TiendaMarca = () => {
                 lowPrice: minPrice.toFixed(2),
                 highPrice: maxPrice.toFixed(2),
                 priceCurrency: "EUR",
+                offerCount: p.weightOptions.length,
                 availability: p.available === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
                 seller: { "@type": "Organization", name: "Corvera Ibéricos" },
               },
@@ -204,7 +211,19 @@ const TiendaMarca = () => {
 
           <div className="text-center mb-16 space-y-4">
             <p className="text-sm tracking-[0.3em] uppercase text-primary font-medium">{brandInfo.tagline}</p>
-            <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground">{brandInfo.name}</h1>
+            <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground">
+              {brand === "cesar-nieto" || brand === "angel-martin" ? `Jamones y paletas ${brandInfo.name}` : brandInfo.name}
+            </h1>
+            {brand === "cesar-nieto" && (
+              <p className="max-w-3xl mx-auto text-muted-foreground leading-relaxed">
+                Compra jamón César Nieto y paletas ibéricas de Guijuelo en Corvera Ibéricos. Compara las piezas de bellota, cebo de campo, cebo y reserva familiar, consulta el precio de cada peso y elige la opción de corte a cuchillo si prefieres recibir tu pieza cortada.
+              </p>
+            )}
+            {brand === "angel-martin" && (
+              <p className="max-w-3xl mx-auto text-muted-foreground leading-relaxed">
+                Compra jamón Ángel Martín e Hijos y paletas ibéricas en Corvera Ibéricos. Encuentra jamones de bellota, cebo de campo y cebo, además de paletas de bellota y cebo de campo. Consulta los pesos, precios y la opción de corte a cuchillo en cada ficha.
+              </p>
+            )}
           </div>
 
           {jamones.length > 0 && (

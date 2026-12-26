@@ -8,3 +8,4 @@
 - [x] Footer navigation: drop Barcelona, Valencia and Sevilla; add Toledo.
 - [x] Footer: stop the Navegación column covering the "Un Corte Original" text.
 - [x] Cortador pages (Madrid, Toledo): stop listing zones; state full coverage of the town and province.
+- [x] Reforzar títulos, enlaces y contenido de portada y de César Nieto y Ángel Martín e Hijos, y comprobar las tres páginas.
